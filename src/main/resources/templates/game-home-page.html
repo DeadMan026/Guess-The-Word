@@ -8,5 +8,14 @@
 <h1 align="center">Guess The Word</h1>
 <h2 align="center" th:text="${randomWord}">Guess the random word here:- </h2>
 <hr/>
+
+<div align="center">
+    <form action="game-home" method="GET">
+        <label>Guess a Character : </label>
+        <input type="text" name="guessedChar"/>
+        <input type="submit" value="Guess"/>
+    </form>
+</div>
+
 </body>
 </html>

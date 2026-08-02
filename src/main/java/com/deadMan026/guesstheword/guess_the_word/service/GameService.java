@@ -10,7 +10,6 @@ public class GameService
     Random rand = new Random();
 
     public GameService() {
-
         String randomlyChosenWord = words[rand.nextInt(words.length)];
         allCharactersOfTheWord = new char[randomlyChosenWord.length()];
 
