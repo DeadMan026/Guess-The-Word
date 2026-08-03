@@ -1,122 +1,101 @@
-# 🎮 Guess The Word
+# Guess The Word
 
-A Spring Boot web application that recreates the classic **Guess The Word** game using **Spring MVC** and **Thymeleaf**.
+A small Spring Boot web application for learning Spring MVC, dependency injection, and Thymeleaf while building a character-by-character word guessing game.
 
-The goal of this project is to learn Spring Boot by building a complete web application from scratch while following the MVC architecture. Rather than focusing only on the final game, the project is being developed incrementally to explore controllers, services, dependency injection, server-side rendering, and application design.
+## Current status
 
-> **Current Status:** 🚧 Work in Progress
+The application is a work in progress. On each application start, the service chooses one word from an in-memory list and displays its letters as hidden placeholders. A submitted character reveals every matching occurrence in the word.
 
----
+## Current features
 
-## Current Features
+- Random word selection from an in-memory list of 20 words
+- Hidden word display using `_` placeholders
+- Character guess submission through a Thymeleaf form
+- Reveals all occurrences of a correctly guessed character
+- Spring MVC controller and service-layer separation
+- Server-side HTML rendering with Thymeleaf
 
-- Random word generation from an internal word list
-- Spring MVC architecture using Controller and Service layers
-- Dynamic rendering with Thymeleaf
-- Displays a randomly selected word on the home page
-- Basic game interface for future gameplay
+## Not implemented yet
 
----
+- Incorrect-guess feedback
+- Attempt limits
+- Win/loss detection
+- Restarting a game without restarting the application
+- Persistent scores or users
+- Difficulty levels and a larger word dictionary
+- Dedicated styling and responsive UI
 
-## Planned Features
+## Technologies
 
-- Hidden letters displayed using placeholders (`_ _ _ _`)
-- Character-by-character guessing
-- Correct and incorrect guess handling
-- Limited number of attempts
-- Win/Loss detection
-- Restart game functionality
-- Multiple difficulty levels
-- Larger word dictionary
-- Score tracking
-- Improved UI and animations
-
----
-
-## Technologies Used
-
-- Java
-- Spring Boot
+- Java 17
+- Spring Boot 4.1.0
 - Spring MVC
 - Thymeleaf
 - Maven
 
----
+## Project structure
 
-## Project Structure
-
-```
-src
-├── main
-│   ├── java
-│   │   ├── controller
-│   │   ├── service
-│   │   └── GuessTheWordApplication
-│   │
-│   └── resources
-│       ├── templates
-│       ├── static
+```text
+src/
+├── main/
+│   ├── java/com/deadMan026/guesstheword/guess_the_word/
+│   │   ├── Controllers/GameController.java
+│   │   ├── service/GameService.java
+│   │   └── GuessTheWordApplication.java
+│   └── resources/
+│       ├── templates/game-home-page.html
 │       └── application.properties
+└── test/
+    └── java/.../GuessTheWordApplicationTests.java
 ```
 
----
+## Run locally
 
-## Running the Project
-
-Clone the repository:
+Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/DeadMan026/guess-the-word.git
+git clone https://github.com/DeadMan026/Guess-The-Word.git
+cd Guess-The-Word
 ```
 
-Navigate to the project directory:
+Run the application with Maven Wrapper.
 
-```bash
-cd guess-the-word
-```
-
-Run the application:
+On macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-or on Windows:
+On Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Open [http://localhost:8080/game-home](http://localhost:8080/game-home) in a browser.
+
+## Run tests
+
+macOS/Linux:
 
 ```bash
-mvnw.cmd spring-boot:run
+./mvnw test
 ```
 
-Open your browser:
+Windows:
 
+```powershell
+.\mvnw.cmd test
 ```
-http://localhost:8080/game-home
-```
 
----
+## Notes
 
-## Learning Objectives
-
-This project is primarily a learning exercise to understand:
-
-- Spring Boot project structure
-- Spring MVC architecture
-- Controllers and request mapping
-- Dependency Injection
-- Service layer design
-- Thymeleaf template rendering
-- Building a complete web application incrementally
-
----
-
-## Future Scope
-
-As the project evolves, additional features such as user authentication, persistent scoreboards, categorized word lists, database integration, and REST APIs may be added.
-
----
+- The selected word is created when the `GameService` bean is initialized, so restarting the application starts a new game.
+- The `guessedChar` request parameter is optional because the first page request is made before the form has been submitted.
+- Guesses are currently held only in memory.
 
 ## Author
 
 **Souvik Sinha**
 
-GitHub: https://github.com/DeadMan026
+GitHub: [DeadMan026](https://github.com/DeadMan026)
