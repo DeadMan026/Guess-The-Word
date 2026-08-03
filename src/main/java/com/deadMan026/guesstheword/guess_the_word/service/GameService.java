@@ -1,17 +1,22 @@
 package com.deadMan026.guesstheword.guess_the_word.service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import java.util.Random;
 
 @Service
 public class GameService
 {
+    private static final Logger log = LoggerFactory.getLogger(GameService.class);
     private String[] words = {"apple", "banana", "computer", "elephant", "mountain", "football", "diamond", "library", "sunshine", "chocolate", "airplane", "hospital", "keyboard", "triangle", "adventure", "umbrella", "backpack", "calendar", "fireworks", "telephone"};
     private char[] allCharactersOfTheWord;
     Random rand = new Random();
+    private String randomlyChosenWord = null;
 
     public GameService() {
-        String randomlyChosenWord = words[rand.nextInt(words.length)];
+        randomlyChosenWord = words[rand.nextInt(words.length)];
         allCharactersOfTheWord = new char[randomlyChosenWord.length()];
+        System.out.println("Randomly chosen word: " + randomlyChosenWord);
 
     }
 
@@ -23,11 +28,20 @@ public class GameService
         for(char c : allCharactersOfTheWord) {
             if(c == '\u0000'){
                 returnString = returnString + "_";
+            } else {
+                returnString = returnString + c;
             }
             returnString = returnString + " ";
         }
 
-
         return returnString;
+    }
+
+    public void addGuess(char guessedChar) {
+        for (int i = 0; i < randomlyChosenWord.length(); i++) {
+            if(randomlyChosenWord.charAt(i) == guessedChar) {
+                allCharactersOfTheWord[i] = guessedChar;
+            }
+        }
     }
 }

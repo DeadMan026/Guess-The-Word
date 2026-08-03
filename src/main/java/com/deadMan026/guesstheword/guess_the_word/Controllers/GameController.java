@@ -17,11 +17,20 @@ public class GameController {
     @GetMapping("/game-home")
     public String showGameHomePage(@RequestParam(value = "guessedChar", required = false) String guessedChar, Model model) {
 
-        //just capturing the word for now
+        //just printing the word
         System.out.println("\nGuessed Char: " + guessedChar);
-
+        //getting the random word
         String randomWord = gameService.toString();
+
+        //initial guessed char when application starts = null, so that gives error
+        if(guessedChar != null) {
+            gameService.addGuess(guessedChar.charAt(0));
+            randomWord = gameService.toString();
+        }
         model.addAttribute("randomWord", randomWord);
+
+
+
         return "game-home-page";
     }
 }
