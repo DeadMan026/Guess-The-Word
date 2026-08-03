@@ -15,7 +15,7 @@ public class GameController {
     GameService gameService;
 
     @GetMapping("/game-home")
-    public String showGameHomePage(@RequestParam("guessedChar") String guessedChar, Model model) {
+    public String showGameHomePage(@RequestParam(value = "guessedChar", required = false) String guessedChar, Model model) {
 
         //just capturing the word for now
         System.out.println("\nGuessed Char: " + guessedChar);
