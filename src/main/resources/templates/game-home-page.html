@@ -3,18 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>GuessTheWord</title>
+
+    <script th:inline="javascript">
+        var numberOfTriesRemaining = /*[[${triesLeft}]]*/ 0;
+
+        function checkIfGameOver(){
+            if(numberOfTriesRemaining === 1){
+                alert("Game Over");
+            }
+        }
+    </script>
 </head>
 <body>
 <h1 align="center">Guess The Word</h1>
 <h2 align="center" th:text="${randomWord}">Guess the random word here:- </h2>
-<h2 align="right" th:text="'Tries remaining : ' + ${triesLeft}">Tries remaining : </h2>
+<h2 align="right" th:text="|Tries remaining : ${triesLeft}|"></h2>
 <hr/>
 
 <div align="center">
     <form action="game-home" method="GET">
         <label>Guess a Character : </label>
         <input type="text" name="guessedChar"/>
-        <input type="submit" value="Guess"/>
+        <input type="submit" value="Guess" onclick="checkIfGameOver()"/>
     </form>
 </div>
 
