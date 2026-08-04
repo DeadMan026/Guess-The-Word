@@ -37,11 +37,17 @@ public class GameService
         return returnString;
     }
 
-    public void addGuess(char guessedChar) {
+    public boolean addGuess(char guessedChar) {
+
+        boolean isGuessedCorrect = false;
+
         for (int i = 0; i < randomlyChosenWord.length(); i++) {
             if(randomlyChosenWord.charAt(i) == guessedChar) {
                 allCharactersOfTheWord[i] = guessedChar;
+                isGuessedCorrect = true;
             }
         }
+
+        return isGuessedCorrect;
     }
 }
