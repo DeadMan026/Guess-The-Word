@@ -4,17 +4,49 @@
     <meta charset="UTF-8">
     <title>GuessTheWord</title>
 
-    <script th:inline="javascript">
-        var numberOfTriesRemaining = /*[[${triesLeft}]]*/ 0;
-
-        function checkIfGameOver(){
-            if(numberOfTriesRemaining === 1){
-                alert("Game Over");
-            }
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgb(239 20 20 / 0.6);
+            justify-content: center;
+            align-items: center;
         }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+        }
+    </style>
+
+    <script th:inline="javascript">
+        window.onload = function () {
+            const triesLeft = /*[[${triesLeft}]]*/ 0;
+
+            if (triesLeft === 0) {
+                document.getElementById("guess").disabled = true;
+                document.getElementById("guessedChar").disabled = true;
+
+                const modal = document.getElementById("gameOverModal");
+                modal.style.display = "flex";
+            }
+        };
     </script>
 </head>
+
 <body>
+
+<div id="gameOverModal" class="modal">
+    <div class="modal-content">
+        <h2>Game Over</h2>
+        <p>You have used all your tries.</p>
+        <!-- <button onclick="location.reload()">Play Again</button> -->
+    </div>
+</div>
+
 <h1 align="center">Guess The Word</h1>
 <h2 align="center" th:text="${randomWord}">Guess the random word here:- </h2>
 <h2 align="right" th:text="|Tries remaining : ${triesLeft}|"></h2>
@@ -23,8 +55,8 @@
 <div align="center">
     <form action="game-home" method="GET">
         <label>Guess a Character : </label>
-        <input type="text" name="guessedChar"/>
-        <input type="submit" value="Guess" onclick="checkIfGameOver()"/>
+        <input type="text" name="guessedChar" id="guessedChar"/>
+        <input type="submit" value="Guess" id="guess"/>
     </form>
 </div>
 
