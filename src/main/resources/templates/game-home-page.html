@@ -48,15 +48,21 @@
 </div>
 
 <h1 align="center">Guess The Word</h1>
-<h2 align="center" th:text="${randomWord}">Guess the random word here:- </h2>
+<h2 align="center" th:text="${randomWord}"></h2>
 <h2 align="right" th:text="|Tries remaining : ${triesLeft}|"></h2>
 <hr/>
 
 <div align="center">
     <form action="game-home" method="GET">
         <label>Guess a Character : </label>
-        <input type="text" name="guessedChar" id="guessedChar"/>
+        <input type="text" name="guessedChar" id="guessedChar" maxlength="1" pattern="[A-Za-z]" required/>
         <input type="submit" value="Guess" id="guess"/>
+
+        <p th:if="${errorMessage}"
+           th:text="${errorMessage}"
+           style="color: red;">
+        </p>
+
     </form>
 </div>
 

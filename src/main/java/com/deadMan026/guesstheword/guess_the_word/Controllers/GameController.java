@@ -26,16 +26,29 @@ public class GameController {
 
         //initial guessed char when application starts = null, so that gives error
         if(guessedChar != null) {
-            // just printing the word
-            System.out.println("\nGuessed Char: " + guessedChar);
-            // get the guessed word, check if correct and add it-> get the current populated random word
-            boolean isGuessedCorrect =  gameService.addGuess(guessedChar.charAt(0));
-            randomWord = gameService.toString();
-            // if the guessed word is false ->  reduce the remaining tries to guess
-            if(!isGuessedCorrect){
-                gameUtils.reduceTries();
+            String normalizedGuessedChar = guessedChar.trim().toLowerCase();
+
+            if (normalizedGuessedChar.isEmpty()) {
+                model.addAttribute("errorMessage", "please enter a guessed character");
+            } else if (normalizedGuessedChar.length() != 1) {
+                model.addAttribute("errorMessage", "please enter exactly one character");
+            } else if (!Character.isLetter(normalizedGuessedChar.charAt(0))) {
+                model.addAttribute("errorMessage", "please enter a letter only");
+            } else {
+
+                System.out.println("\nGuessed Char: " + guessedChar);
+                // get the guessed word, check if correct and add it-> get the current populated random word
+
+                boolean isGuessedCorrect =  gameService.addGuess(guessedChar);
+                randomWord = gameService.toString();
+
+                // if the guessed word is false ->  reduce the remaining tries to guess
+                if(!isGuessedCorrect){
+                    gameUtils.reduceTries();
+                }
             }
         }
+
         System.out.println("\nRemaining tries: "+gameUtils.remainingTries());
 
         model.addAttribute("randomWord", randomWord);

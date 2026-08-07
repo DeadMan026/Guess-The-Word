@@ -2,6 +2,8 @@ package com.deadMan026.guesstheword.guess_the_word.service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import java.util.Locale;
 import java.util.Random;
 
 @Service
@@ -37,7 +39,16 @@ public class GameService
         return returnString;
     }
 
-    public boolean addGuess(char guessedChar) {
+    public boolean addGuess(String guessedCharacter) {
+
+        if(guessedCharacter == null || guessedCharacter.trim().length() != 1) {
+            throw new IllegalArgumentException("Guess must contain exactly one character");
+        }
+
+        char guessedChar = guessedCharacter.trim().toLowerCase().charAt(0);
+        if(!Character.isLetter(guessedChar)) {
+            throw new IllegalArgumentException("Guess must be a letter");
+        }
 
         boolean isGuessedCorrect = false;
 
