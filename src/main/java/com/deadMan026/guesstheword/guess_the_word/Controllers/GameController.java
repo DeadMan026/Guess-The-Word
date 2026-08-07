@@ -1,6 +1,5 @@
 package com.deadMan026.guesstheword.guess_the_word.Controllers;
 
-import com.deadMan026.guesstheword.guess_the_word.Utils.GameUtils;
 import com.deadMan026.guesstheword.guess_the_word.service.GameService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,8 +14,6 @@ public class GameController {
     @Autowired
     GameService gameService;
 
-    @Autowired
-    GameUtils gameUtils;
 
     @GetMapping("/game-home")
     public String showGameHomePage(@RequestParam(value = "guessedChar", required = false) String guessedChar, Model model) {
@@ -39,22 +36,19 @@ public class GameController {
                 System.out.println("\nGuessed Char: " + guessedChar);
                 // get the guessed word, check if correct and add it-> get the current populated random word
 
-                boolean isGuessedCorrect =  gameService.addGuess(guessedChar);
-                randomWord = gameService.toString();
+                // processGuess validates the guess and reduce the tries if the guess is wrong
+                gameService.processGuess(normalizedGuessedChar);
+                randomWord = gameService.getMaskedWord();
 
-                // if the guessed word is false ->  reduce the remaining tries to guess
-                if(!isGuessedCorrect){
-                    gameUtils.reduceTries();
-                }
+
             }
         }
 
-        System.out.println("\nRemaining tries: "+gameUtils.remainingTries());
+        System.out.println("\nRemaining tries: "+gameService.getRemainingTries());
 
+        //sending the current random word after guessing and remaining tries to the browser
         model.addAttribute("randomWord", randomWord);
-        model.addAttribute("triesLeft", gameUtils.remainingTries());
-
-
+        model.addAttribute("triesLeft", gameService.getRemainingTries());
 
         return "game-home-page";
     }
