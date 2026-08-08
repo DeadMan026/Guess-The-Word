@@ -1,37 +1,36 @@
-# Guess The Word
+# Guess the Word
 
-A small Spring Boot web application for learning Spring MVC, dependency injection, and Thymeleaf while building a character-by-character word guessing game.
+A small Spring Boot web application built as a practical exercise in Spring MVC, dependency injection, service-layer design, and Thymeleaf server-side rendering. The application presents a hidden word and lets the player reveal it one character at a time.
 
 ## Current status
 
-The application is a work in progress. On each application start, the `GameService` chooses one word from an in-memory list and displays its letters as hidden placeholders. A submitted character reveals every matching occurrence in the word. Incorrect guesses reduce the number of remaining attempts, and the page disables further guesses and displays a game-over modal when all attempts are used.
+The core guessing flow is working. When the `GameService` bean is created, it selects one word at random from an in-memory list and initializes a masked representation of that word. The controller renders the current state, accepts a character through a Thymeleaf form, and delegates guess processing to the service.
 
-Game state is currently application-wide and stored in the Spring singleton `GameService`. It is not session-scoped or user-specific, so all users share the same selected word, revealed letters, and remaining attempts. This will be replaced with user- or session-specific game state in a later update.
+A correct character reveals every matching occurrence. An incorrect character reduces the remaining attempts, which start at five. Once the count reaches zero, the page disables the input controls and displays a browser-side game-over modal.
 
-## Current features
+The game state currently belongs to the Spring singleton `GameService`. As a result, the selected word, revealed characters, and remaining attempts are shared by every user and browser session. A later iteration will move this state to a user- or session-specific scope.
 
-- Random word selection from an in-memory list of 20 words
-- Hidden word display using `_` placeholders
-- Character guess submission through a Thymeleaf form
+## Features
+
+- Selects a random word from an in-memory dictionary of 20 words
+- Displays the word as `_` placeholders with spaces between characters
+- Accepts guesses through a Thymeleaf form using a GET request
 - Reveals all occurrences of a correctly guessed character
-- Starts each game with five attempts
-- Decreases the remaining attempts after an incorrect guess
-- Validates blank, multi-character, and non-letter guesses
-- Displays the remaining attempts on the game page
-- Disables the guessing form when no attempts remain
-- Shows a browser-side game-over modal
-- Spring MVC controller and service-layer separation
-- Keeps guess processing and attempt tracking in the service layer
-- Server-side HTML rendering with Thymeleaf
+- Starts each application instance with five attempts
+- Decreases the attempt count only for incorrect guesses
+- Validates blank, multi-character, and non-letter input in the browser, controller, and service
+- Displays the current number of remaining attempts
+- Disables further input and shows a game-over modal when attempts reach zero
+- Separates request handling in `GameController` from game logic in `GameService`
 
 ## Not implemented yet
 
-- Complete win/loss state handling
-- Detailed feedback for incorrect guesses
-- A **Play Again** button and restarting a game without restarting the application (planned for a later update)
-- Persistent scores or users
-- Difficulty levels and a larger word dictionary
-- Dedicated styling and responsive UI
+- Complete win/loss state handling when the word is fully revealed
+- Dedicated feedback for an incorrect guess
+- A **Play Again** action that starts a new round without restarting the application
+- User accounts, persistent scores, or a database-backed dictionary
+- Difficulty levels and a larger word list
+- Dedicated styling and responsive layout
 
 ## Technologies
 
@@ -45,16 +44,16 @@ Game state is currently application-wide and stored in the Spring singleton `Gam
 
 ```text
 src/
-├── main/
-│   ├── java/com/deadMan026/guesstheword/guess_the_word/
-│   │   ├── Controllers/GameController.java
-│   │   ├── service/GameService.java
-│   │   └── GuessTheWordApplication.java
-│   └── resources/
-│       ├── templates/game-home-page.html
-│       └── application.properties
-└── test/
-    └── java/.../GuessTheWordApplicationTests.java
+|-- main/
+|   |-- java/com/deadMan026/guesstheword/guess_the_word/
+|   |   |-- Controllers/GameController.java
+|   |   |-- service/GameService.java
+|   |   `-- GuessTheWordApplication.java
+|   `-- resources/
+|       |-- templates/game-home-page.html
+|       `-- application.properties
+`-- test/
+    `-- java/.../GuessTheWordApplicationTests.java
 ```
 
 ## Run locally
@@ -66,21 +65,21 @@ git clone https://github.com/DeadMan026/Guess-The-Word.git
 cd Guess-The-Word
 ```
 
-Run the application with Maven Wrapper.
+Start the application with the Maven Wrapper.
 
-On macOS/Linux:
+macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-On Windows:
+Windows PowerShell:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Open [http://localhost:8080/game-home](http://localhost:8080/game-home) in a browser.
+Open [http://localhost:8080/game-home](http://localhost:8080/game-home).
 
 ## Run tests
 
@@ -90,22 +89,20 @@ macOS/Linux:
 ./mvnw test
 ```
 
-Windows:
+Windows PowerShell:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-## Notes
+## Implementation notes
 
-- The selected word is created when the `GameService` bean is initialized, so restarting the application starts a new game. A Play Again option will be implemented later to start a new game from the UI.
-- Each application instance starts with five remaining attempts. Incorrect guesses reduce this count through `GameService`.
-- The `guessedChar` request parameter is optional because the first page request is made before the form has been submitted.
-- Blank, multi-character, and non-letter guesses are rejected before they are processed. The HTML form provides immediate browser-side validation, while the controller and service validate requests on the server.
-- `triesLeft` is passed from the controller to the Thymeleaf template and used by the page’s JavaScript game-over check.
-- Guesses are currently held only in memory.
-- Because `GameService` is a Spring singleton, the in-memory game state is shared across all users and browser sessions.
-- Current limitation: there is no Play Again button yet; restart the application to begin a new round.
+- The word is selected when `GameService` is initialized, so restarting the application starts a new round.
+- The controller treats `guessedChar` as optional because the first request loads the page before the form is submitted.
+- Input is trimmed and normalized to lowercase before validation and processing.
+- The controller passes `randomWord` and `triesLeft` to the Thymeleaf template. The template uses `triesLeft` in its JavaScript game-over check.
+- Guesses and all other game state are held in memory and are lost when the application stops.
+- The current singleton service design means concurrent users do not have independent games.
 
 ## Author
 
