@@ -19,7 +19,7 @@ public class GameController {
     public String showGameHomePage(@RequestParam(value = "guessedChar", required = false) String guessedChar, Model model) {
 
         //getting the random word
-        String randomWord = gameService.toString();
+        String randomWord = gameService.getMaskedWord();
 
         //initial guessed char when application starts = null, so that gives error
         if(guessedChar != null) {

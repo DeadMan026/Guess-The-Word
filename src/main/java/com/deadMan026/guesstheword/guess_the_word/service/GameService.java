@@ -22,7 +22,7 @@ public class GameService
 
     }
 
-    @Override
+
     public String getMaskedWord() {
 
         String returnString = "";
